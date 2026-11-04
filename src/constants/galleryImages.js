@@ -32,4 +32,5 @@ export const getImages = () => [
     { category: 3, src: '/images/gallery29.jpg', SKU: 351 },
     { category: 1, src: '/images/gallery30.jpg', SKU: 352 },
     { category: 1, src: '/images/gallery31.jpg', SKU: 353 },
+    { category: 1, src: '/images/gallery34.jpg', SKU: 356 },
 ];
