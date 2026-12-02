@@ -6,10 +6,10 @@ export const createOrder = async ({ orderData }) => {
         return response.data;
     } catch (err) {
         console.error('שגיאה ביצירת הזמנה:', err);
-        throw {
-            ...(err.response?.data || { message: 'שגיאה כללית ביצירת הזמנה' }),
-            status: err.response?.status,
-        };
+        const error = new Error(err.response?.data?.message || 'שגיאה כללית ביצירת הזמנה');
+        error.status = err.response?.status;
+        error.data = err.response?.data;
+        throw error;
     }
 };
 

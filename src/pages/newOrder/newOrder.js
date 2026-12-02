@@ -15,7 +15,6 @@ import { StandsCategories } from "../../constants/standsCategories";
 import Title from "../../components/common/title/title";
 import Dialog from '@mui/material/Dialog';
 import { FaUserLock } from 'react-icons/fa';
-import LinkButton from '../../components/common/linkButton/linkButton';
 import '../../components/common/title/title.css';
 import CustomButton from '../../components/common/button/button';
 
