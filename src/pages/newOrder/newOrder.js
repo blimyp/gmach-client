@@ -13,12 +13,18 @@ import FormControl from '@mui/material/FormControl';
 import Select from '@mui/material/Select';
 import { StandsCategories } from "../../constants/standsCategories";
 import Title from "../../components/common/title/title";
+import Dialog from '@mui/material/Dialog';
+import { FaUserLock } from 'react-icons/fa';
+import LinkButton from '../../components/common/linkButton/linkButton';
+import '../../components/common/title/title.css';
+import CustomButton from '../../components/common/button/button';
 
 export default function NewOrder({ asFooter = false }) {
     const navigate = useNavigate();
     const form = useRef();
     const { date } = useParams();
     const [isLoading, setIsLoading] = useState(false);
+    const [showLoginDialog, setShowLoginDialog] = useState(false);
     const [formData, setFormData] = useState({
         orderDate: '',
         orderDescription: '',
@@ -41,6 +47,10 @@ export default function NewOrder({ asFooter = false }) {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (!user || !localStorage.getItem('token')) {
+            setShowLoginDialog(true);
+            return;
+        }
         setIsLoading(true);
         try {
             const newOrder = await createOrder({ orderData: formData });
@@ -53,7 +63,11 @@ export default function NewOrder({ asFooter = false }) {
         } catch (err) {
             console.log(err);
             setIsLoading(false);
-            alert('אירעה שגיאה בשליחת ההזמנה');
+            if (err?.status === 401) {
+                setShowLoginDialog(true);
+            } else {
+                alert('אירעה שגיאה בשליחת ההזמנה');
+            }
         }
     };
 
@@ -127,6 +141,24 @@ export default function NewOrder({ asFooter = false }) {
                     {isLoading ? (<Spinner />) : ('')}
                 </button>
             </form>
+
+            <Dialog
+                open={showLoginDialog}
+                onClose={() => setShowLoginDialog(false)}
+                dir="rtl"
+                PaperProps={{ className: 'login_dialog' }}
+            >
+                <span className="login_dialog_btn_icon"><FaUserLock /></span>
+                <div>
+                    <h2 className="login_dialog_title">משתמש לא מחובר</h2>
+                    <p className="login_dialog_text">נא לבצע התחברות</p>
+                </div>
+                <CustomButton
+                    type="button"
+                    onClick={() => navigate(routes.login)}
+                    text="להתחברות"
+                />
+            </Dialog>
         </div>
     );
 }
