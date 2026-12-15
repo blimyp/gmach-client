@@ -1,4 +1,5 @@
 import React, { createContext, useState, useEffect } from 'react';
+import { isAdmin as checkIsAdmin } from '../constants/permissions';
 
 export const AuthContext = createContext();
 
@@ -33,7 +34,7 @@ export function AuthProvider({ children }) {
     };
 
     return (
-        <AuthContext.Provider value={{ user, token, loginContext, logoutContext }}>
+        <AuthContext.Provider value={{ user, token, isAdmin: checkIsAdmin(user), loginContext, logoutContext }}>
             {children}
         </AuthContext.Provider>
     );

@@ -1,12 +1,14 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import Spinner from "../components/common/spinner/spinner";
 import Title from "../components/common/title/title";
 import { getOrders } from "../services/orderService";
 import './orders.css'
+import { AuthContext } from "../contexts/authContext";
 
 export default function OrdersPage() {
     const [orders, setOrders] = useState([]);
     const [loading, setLoading] = useState(true);
+    const { isAdmin } = useContext(AuthContext);
 
     useEffect(() => {
         const fetchOrders = async () => {
@@ -24,7 +26,7 @@ export default function OrdersPage() {
 
     return (
         <div className="orders-container">
-            <Title text={'רשימת הזמנות'} />
+            <Title text={isAdmin ? 'כל ההזמנות' : 'רשימת הזמנות'} />
             {loading && <Spinner />}
             {!loading && orders && (
                 <div className="orders-list-container">
@@ -34,6 +36,13 @@ export default function OrdersPage() {
                                 <h3><p className="gold-text-gradient">מספר הזמנה: {order.orderId}</p></h3>
                                 <p><strong>תיאור:</strong> {order.orderDescription}</p>
                                 <p><strong>תאריך:</strong> {new Date(order.orderDate).toLocaleDateString('he-IL')}</p>
+                                {isAdmin && order.userId && (
+                                    <div className="order-user-details">
+                                        <p><strong>שם:</strong> {order.userId.name}</p>
+                                        <p><strong>מייל:</strong> <a href={`mailto:${order.userId.email}`}>{order.userId.email}</a></p>
+                                        <p><strong>טלפון:</strong> <a href={`tel:${order.userId.phone}`}>{order.userId.phone}</a></p>
+                                    </div>
+                                )}
                             </li>
                         ))}
                     </ul>

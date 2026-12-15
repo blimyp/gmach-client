@@ -50,3 +50,19 @@
 .order-item h3 p {
     margin: 0;
 }
+/* פרטי משתמש - מוצג למנהל בלבד */
+.order-user-details {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--light-blue);
+}
+
+.order-user-details p {
+    margin: 0.25rem 0;
+}
+
+.order-user-details a {
+    color: var(--blue);
+    direction: ltr;
+    unicode-bidi: embed;
+}
