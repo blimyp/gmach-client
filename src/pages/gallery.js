@@ -33,6 +33,8 @@ export default function Gallery() {
 
     return (
         <div className="gallery-page">
+            <img src="/images/PetitFour_banner.gif" alt="Gallery Header" className="petit_four_banner" />
+
             <Title text="גלריית אירועים" />
 
             <div className="gallery-grid">

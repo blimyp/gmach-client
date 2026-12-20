@@ -21,6 +21,14 @@
     }
 }
 
+.petit_four_banner {
+    max-width: 80vw;
+    margin: 20px;
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+}
+
 .gallery-modal {
     position: fixed;
     top: 0;
